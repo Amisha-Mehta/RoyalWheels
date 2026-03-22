@@ -1,0 +1,74 @@
+{% extends "management/base.html" %}
+
+{% block title %}Expenses{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Expense and Profit</h1>
+    <p class="muted">Track all spending and monitor business profit.</p>
+</section>
+
+<section class="stats-grid three">
+    <article class="stat-card">
+        <h3>Revenue</h3>
+        <p>Rs {{ total_revenue }}</p>
+    </article>
+    <article class="stat-card">
+        <h3>Expenses</h3>
+        <p>Rs {{ total_expenses }}</p>
+    </article>
+    <article class="stat-card accent">
+        <h3>Profit</h3>
+        <p>Rs {{ total_profit }}</p>
+    </article>
+</section>
+
+<section class="split">
+    <article class="panel form-panel">
+        <h2>Add Expense</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <small class="error">{{ field.errors|striptags }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit">Add Expense</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <h2>Expense History</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Notes</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for expense in expenses %}
+                    <tr>
+                        <td>{{ expense.title }}</td>
+                        <td>{{ expense.spent_on }}</td>
+                        <td>Rs {{ expense.amount }}</td>
+                        <td>{{ expense.notes|default:"-" }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">No expenses added yet.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

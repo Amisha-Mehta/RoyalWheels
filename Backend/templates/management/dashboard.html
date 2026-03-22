@@ -1,0 +1,121 @@
+{% extends "management/base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+    <div class="dashboard-main">
+        <section class="panel hero">
+            <div class="hero-row">
+                <h1>Admin Dashboard</h1>
+                <p class="welcome-pill">Welcome {{ request.user.first_name|default:request.user.username }}</p>
+            </div>
+        </section>
+
+        <section class="stats-grid three">
+            <article class="stat-card">
+                <h3>Total Rentals</h3>
+                <p>{{ completed_bookings }}</p>
+            </article>
+            <article class="stat-card">
+                <h3>Active Rentals</h3>
+                <p>{{ active_bookings }}</p>
+            </article>
+            <article class="stat-card accent">
+                <h3>Revenue</h3>
+                <p>Rs {{ total_revenue }}</p>
+            </article>
+        </section>
+
+        <section class="panel">
+            <h2>Currently Rented Vehicles</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Customer</th>
+                        <th>Start</th>
+                        <th>Return</th>
+                        <th>Days</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for booking in active_rentals_rows %}
+                        <tr>
+                            <td>{{ booking.vehicle.brand }} {{ booking.vehicle.name }}</td>
+                            <td>
+                                <strong>{{ booking.customer_name }}</strong><br>
+                                {{ booking.customer_email }}<br>
+                                Age: {{ booking.customer_age|default:"-" }}<br>
+                                License: {{ booking.customer_license_number|default:"-" }}<br>
+                                {{ booking.customer_address|default:"-" }}
+                            </td>
+                            <td>{{ booking.start_date }}</td>
+                            <td>{{ booking.end_date }}</td>
+                            <td>{{ booking.duration_days }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5">No active rentals</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Pending Booking Requests</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>LPU ID</th>
+                        <th>Documents</th>
+                        <th>Dates</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for booking in pending_bookings %}
+                        <tr>
+                            <td>{{ booking.vehicle.brand }} {{ booking.vehicle.name }}</td>
+                            <td>{{ booking.customer_name }}</td>
+                            <td>{{ booking.customer_phone }}</td>
+                            <td>{{ booking.customer_lpu_id|default:"-" }}</td>
+                            <td>
+                                {% if booking.driving_license_doc %}
+                                    <a class="mini-btn" href="{{ booking.driving_license_doc.url }}" target="_blank" rel="noopener">License</a>
+                                {% endif %}
+                                {% if booking.student_id_doc %}
+                                    <a class="mini-btn" href="{{ booking.student_id_doc.url }}" target="_blank" rel="noopener">Student ID</a>
+                                {% endif %}
+                                {% if not booking.driving_license_doc and not booking.student_id_doc %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ booking.start_date }} to {{ booking.end_date }}</td>
+                            <td>Rs {{ booking.total_price }}</td>
+                            <td>
+                                <form method="post" action="{% url 'booking_decision' booking.id %}" class="action-form">
+                                    {% csrf_token %}
+                                    <button type="submit" name="decision" value="accept" class="accept-btn">Accept</button>
+                                    <button type="submit" name="decision" value="reject" class="reject-btn">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8">No pending bookings</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+{% endblock %}

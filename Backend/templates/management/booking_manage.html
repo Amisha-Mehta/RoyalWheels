@@ -1,0 +1,74 @@
+{% extends "management/base.html" %}
+
+{% block title %}Bookings{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h1>Booking Management</h1>
+    <p class="muted">Bookings are added automatically when users book vehicles. Review and accept/reject here.</p>
+</section>
+
+<section>
+    <article class="panel">
+        <h2>My Bookings</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>LPU ID</th>
+                    <th>Docs</th>
+                    <th>Vehicle</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.customer_name }}</td>
+                        <td>{{ booking.customer_phone }}</td>
+                        <td>{{ booking.customer_lpu_id|default:"-" }}</td>
+                        <td>
+                            {% if booking.driving_license_doc %}
+                                <a class="mini-btn" href="{{ booking.driving_license_doc.url }}" target="_blank" rel="noopener">License</a>
+                            {% endif %}
+                            {% if booking.student_id_doc %}
+                                <a class="mini-btn" href="{{ booking.student_id_doc.url }}" target="_blank" rel="noopener">Student ID</a>
+                            {% endif %}
+                            {% if not booking.driving_license_doc and not booking.student_id_doc %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ booking.vehicle }}</td>
+                        <td>{{ booking.start_date }}</td>
+                        <td>{{ booking.end_date }}</td>
+                        <td>Rs {{ booking.total_price }}</td>
+                        <td>{{ booking.get_status_display }}</td>
+                        <td>
+                            {% if booking.status == "pending" %}
+                                <form method="post" action="{% url 'booking_decision' booking.id %}" class="action-form">
+                                    {% csrf_token %}
+                                    <button type="submit" name="decision" value="accept" class="accept-btn">Accept</button>
+                                    <button type="submit" name="decision" value="reject" class="reject-btn">Reject</button>
+                                </form>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="10">No bookings added yet.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endblock %}

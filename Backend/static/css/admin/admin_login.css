@@ -1,0 +1,170 @@
+:root {
+    --ink: #dbe5f4;
+    --panel: #25324a;
+    --panel-2: #34435f;
+    --gold: #d9ad2b;
+    --teal: #0f8f82;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Manrope", "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at 14% 10%, rgba(36, 80, 168, 0.25), transparent 32%),
+        radial-gradient(circle at 100% 20%, rgba(17, 150, 138, 0.22), transparent 35%),
+        linear-gradient(160deg, #071736 0%, #0b1f48 100%);
+    color: var(--ink);
+}
+
+.header-wrap {
+    padding: 1rem 1rem 0;
+}
+
+.topbar {
+    max-width: 1220px;
+    margin: 0 auto;
+    border-radius: 18px;
+    background: #f7fbff;
+    border: 1px solid #d7e1ee;
+    padding: 0.85rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.brand {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.brand-royal {
+    color: #162742;
+}
+
+.brand-wheels {
+    color: var(--gold);
+}
+
+.nav {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #1f3150;
+    font-weight: 700;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 0.7rem;
+}
+
+.btn-outline,
+.btn-primary {
+    text-decoration: none;
+    padding: 0.48rem 1rem;
+    border-radius: 11px;
+    border: 1px solid #cad6e6;
+    font-weight: 700;
+}
+
+.btn-outline {
+    color: #213452;
+    background: #f0f5fb;
+}
+
+.btn-primary {
+    background: var(--teal);
+    color: #fff;
+    border-color: #0c7f74;
+}
+
+.login-shell {
+    min-height: calc(100vh - 90px);
+    display: grid;
+    place-items: center;
+    padding: 1.2rem;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 520px;
+    background: var(--panel);
+    border: 1px solid rgba(187, 210, 241, 0.14);
+    border-radius: 16px;
+    padding: 1.4rem;
+    box-shadow: 0 22px 40px rgba(0, 0, 0, 0.26);
+}
+
+.auth-container h1 {
+    margin: 0 0 0.2rem;
+    text-align: center;
+    font-size: 2.2rem;
+}
+
+.auth-container h2 {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-size: 1.9rem;
+    color: #eef4ff;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 0.8rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid #4a5a7b;
+    background: var(--panel-2);
+    color: #eef3fd;
+    margin-bottom: 0.75rem;
+}
+
+.auth-container input::placeholder {
+    color: #a9b6cb;
+}
+
+.auth-container button {
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    padding: 0.78rem;
+    background: #f4c027;
+    color: #21304a;
+    font-size: 1.05rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.switch {
+    text-align: center;
+    margin: 0.8rem 0 0;
+    color: #b8c5da;
+}
+
+.switch a {
+    color: #fff;
+}
+
+.auth-message {
+    margin: 0 0 0.8rem;
+    padding: 0.62rem 0.7rem;
+    border-radius: 8px;
+    background: #3b4d6f;
+    border: 1px solid #62769e;
+    color: #eef5ff;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 980px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+}
